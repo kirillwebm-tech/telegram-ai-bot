@@ -1,9 +1,21 @@
 services:
   bot:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tg-agent:latest
     container_name: tg-agent
     restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
     env_file:
       - .env
+    environment:
+      TZ: ${GOOGLE_CALENDAR_TIMEZONE:-Europe/Moscow}
     volumes:
       - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
